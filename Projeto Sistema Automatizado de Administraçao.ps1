@@ -36,7 +36,6 @@ function Procurar-ProcessosSuspeitos {
 
 #2. Saúde e Recursos
 function Ver-SaudeDoSistema {
-    # Obter dados de RAM Total e Livre
     $OS = Get-CimInstance Win32_OperatingSystem
     $RAMTotal = [Math]::Round($OS.TotalVisibleMemorySize / 1KB / 1024, 2)
     $RAMLivre = [Math]::Round($OS.FreePhysicalMemory / 1KB / 1024, 2)
@@ -64,8 +63,6 @@ function Ver-SaudeDoSistema {
 
     Write-Host "`n[Ranking de Consumo RAM por Processo]" -ForegroundColor Cyan
     Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 5 | ForEach-Object { 
-        # Mantive os processos individuais em MB por serem valores menores, 
-        # mas se preferires em GB também se muda num instante.
         Write-Host "Programa $($_.Name) ocupa: $([Math]::Round($_.WorkingSet / 1MB, 2)) MB" 
     }
 }
